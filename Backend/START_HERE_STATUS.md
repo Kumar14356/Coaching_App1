@@ -93,8 +93,8 @@
 
 ### Credentials (VERIFIED)
 ```
-App ID:      [HIDDEN_FOR_SECURITY]
-Secret Key:  [HIDDEN_FOR_SECURITY]
+App ID:      TEST10996810217388fdf46e9c91308f01869901
+Secret Key:  cfsk_ma_test_3ca18a64ca378b65ae8fec7fb75f865f_9801d22c
 Environment: Sandbox (for testing)
 Status:      ✅ ACTIVE & WORKING
 ```

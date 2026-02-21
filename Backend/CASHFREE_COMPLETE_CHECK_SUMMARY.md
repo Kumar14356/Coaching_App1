@@ -69,8 +69,8 @@ All Cashfree payment APIs have been **thoroughly checked and verified**. The sys
 
 ### .env File Settings
 ```
-CASHFREE_APP_ID=[HIDDEN_FOR_SECURITY]
-CASHFREE_SECRET_KEY=[HIDDEN_FOR_SECURITY]
+CASHFREE_APP_ID=TEST10996810217388fdf46e9c91308f01869901
+CASHFREE_SECRET_KEY=cfsk_ma_test_3ca18a64ca378b65ae8fec7fb75f865f_9801d22c
 CASHFREE_API_ENDPOINT=https://api.cashfree.com/pg
 FRONTEND_URL=http://localhost:3000
 BACKEND_URL=http://localhost:5000

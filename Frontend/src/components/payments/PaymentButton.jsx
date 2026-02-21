@@ -12,6 +12,8 @@ const PaymentButton = ({ amount = 499, customerName = "Test User", customerEmail
       const response = await fetch("http://localhost:5000/api/payment/create-order", {
         method: "POST",
         headers: {
+           "x-client-id": process.env.CASHFREE_APP_ID,
+  "x-client-secret": process.env.CASHFREE_SECRET_KEY,
           "Content-Type": "application/json",
         },
         body: JSON.stringify({
