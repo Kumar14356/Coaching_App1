@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Course Payment - Cashfree Checkout</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            border-radius: 12px;
+            padding: 40px;
+            max-width: 600px;
+            width: 100%;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+
+        h1 {
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 28px;
+        }
+
+        .subtitle {
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 14px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #333;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 6px;
+            font-size: 14px;
+            transition: border-color 0.3s;
+        }
+
+        input:focus, select:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .info-box {
+            background: #f0f4ff;
+            border-left: 4px solid #667eea;
+            padding: 12px;
+            margin-bottom: 20px;
+            border-radius: 4px;
+            font-size: 13px;
+            color: #555;
+        }
+
+
+
+        .price-display {
+            background: #f9f9f9;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            text-align: center;
+            border: 2px solid #e0e0e0;
+        }
+
+        .price-label {
+            color: #666;
+            font-size: 14px;
+            margin-bottom: 8px;
+        }
+
+        .price-amount {
+            font-size: 32px;
+            font-weight: bold;
+            color: #667eea;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 12px;
+            margin-top: 30px;
+        }
+
+        button {
+            flex: 1;
+            padding: 14px;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .btn-primary:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(102, 126, 234, 0.3);
+        }
+
+        .btn-primary:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .btn-secondary {
+            background: #f0f0f0;
+            color: #333;
+        }
+
+        .btn-secondary:hover {
+            background: #e0e0e0;
+        }
+
+        .result {
+            margin-top: 30px;
+            padding: 20px;
+            border-radius: 8px;
+            display: none;
+        }
+
+        .result.show {
+            display: block;
+        }
+
+        .result.success {
+            background: #d4edda;
+            border: 1px solid #c3e6cb;
+            color: #155724;
+        }
+
+        .result.error {
+            background: #f8d7da;
+            border: 1px solid #f5c6cb;
+            color: #721c24;
+        }
+
+        .result.info {
+            background: #d1ecf1;
+            border: 1px solid #bee5eb;
+            color: #0c5460;
+        }
+
+        pre {
+            background: #f5f5f5;
+            padding: 12px;
+            border-radius: 4px;
+            overflow-x: auto;
+            font-size: 12px;
+            margin-top: 10px;
+        }
+
+        .spinner {
+            display: inline-block;
+            width: 14px;
+            height: 14px;
+            border: 2px solid #ffffff;
+            border-top: 2px solid transparent;
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+            margin-right: 8px;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .security-badge {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            font-size: 12px;
+            color: #666;
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid #e0e0e0;
+        }
+
+        .security-badge svg {
+            width: 16px;
+            height: 16px;
+        }
+
+        .step-indicator {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 20px;
+            font-size: 12px;
+            color: #999;
+        }
+
+        .step {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .step-number {
+            background: #e0e0e0;
+            color: #666;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+        }
+
+        .step.active .step-number {
+            background: #667eea;
+            color: white;
+        }
+
+        .step.completed .step-number {
+            background: #28a745;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🛒 Complete Your Purchase</h1>
+        <p class="subtitle">Secure payment with Cashfree</p>
+
+        <!-- Step Indicator -->
+        <div class="step-indicator">
+            <div class="step active" id="step1">
+                <div class="step-number">1</div>
+                <span>Details</span>
+            </div>
+            <div class="step" id="step2">
+                <div class="step-number">2</div>
+                <span>Payment</span>
+            </div>
+            <div class="step" id="step3">
+                <div class="step-number">3</div>
+                <span>Confirm</span>
+            </div>
+        </div>
+
+        <div class="info-box">
+            ✅ 256-bit SSL encrypted • PCI DSS compliant • Powered by Cashfree
+        </div>
+
+        <!-- Course Details -->
+        <div class="form-group">
+            <label>Course Name</label>
+            <input type="text" id="courseName" placeholder="e.g., JavaScript Fundamentals" value="Introduction to JavaScript" readonly>
+        </div>
+
+        <div class="form-group">
+            <label>Course ID</label>
+            <input type="number" id="courseId" placeholder="e.g., 1" value="1">
+        </div>
+
+        <!-- Price Display -->
+        <div class="price-display">
+            <div class="price-label">Total Amount</div>
+            <div class="price-amount">₹<span id="priceAmount">999</span></div>
+        </div>
+
+        <div class="form-group">
+            <label>Amount (INR)</label>
+            <input type="number" id="amount" placeholder="e.g., 999" value="999" min="1" step="1">
+        </div>
+
+        <!-- Authentication -->
+        <div class="form-group">
+            <label>Authentication Token</label>
+            <input type="password" id="token" placeholder="Paste your JWT token here (click to get one)" value="">
+            <button class="btn-secondary" style="width: 100%; margin-top: 8px;" onclick="getTestToken()">
+                Get Test Token
+            </button>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="button-group">
+            <button class="btn-primary" id="payBtn" onclick="processPayment()">
+                💳 Pay Now with Cashfree
+            </button>
+            <button class="btn-secondary" onclick="resetForm()">Reset</button>
+        </div>
+
+        <!-- Result Display -->
+        <div id="result" class="result"></div>
+
+        <!-- Security Badge -->
+        <div class="security-badge">
+            🔒 Your payment is safe and encrypted
+        </div>
+    </div>
+
+    <!-- ✅ CASHFREE SDK (NO RAZORPAY) -->
+    <script src="https://sdk.cashfree.com/js/core/cashfree.js"></script>
+
+    <script>
+        // Configuration
+        const API_BASE = 'http://localhost:5000';
+        const CASHFREE_PUBLIC_KEY = 'YOUR_PUBLIC_KEY'; // Set from Cashfree dashboard
+
+        // Initialize Cashfree
+        if (window.Cashfree) {
+            window.Cashfree.setPublicKey(CASHFREE_PUBLIC_KEY);
+        }
+
+        function showResult(message, type = 'info') {
+            const resultDiv = document.getElementById('result');
+            resultDiv.textContent = message;
+            resultDiv.className = `result show ${type}`;
+            if (type === 'success') {
+                resultDiv.innerHTML = `<strong>✅ ${message}</strong>`;
+            } else if (type === 'error') {
+                resultDiv.innerHTML = `<strong>❌ ${message}</strong>`;
+            }
+        }
+
+        function updateSteps(step) {
+            document.getElementById('step1').classList.toggle('active', step === 1);
+            document.getElementById('step1').classList.toggle('completed', step > 1);
+            document.getElementById('step2').classList.toggle('active', step === 2);
+            document.getElementById('step2').classList.toggle('completed', step > 2);
+            document.getElementById('step3').classList.toggle('active', step === 3);
+        }
+
+        async function getTestToken() {
+            try {
+                showResult('Registering test user...', 'info');
+                const response = await fetch(`${API_BASE}/api/auth/register`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        email: `test-${Date.now()}@example.com`,
+                        password: 'password123',
+                        name: 'Test User'
+                    })
+                });
+                const data = await response.json();
+                if (data.success) {
+                    document.getElementById('token').value = data.data.token;
+                    showResult('✅ Token obtained! Ready to pay.', 'success');
+                } else {
+                    showResult(data.message, 'error');
+                }
+            } catch (error) {
+                showResult('Failed to get token: ' + error.message, 'error');
+            }
+        }
+
+        async function processPayment() {
+            const courseId = document.getElementById('courseId').value;
+            const courseName = document.getElementById('courseName').value;
+            const amount = document.getElementById('amount').value;
+            const token = document.getElementById('token').value;
+
+            if (!token) {
+                showResult('Please get an auth token first', 'error');
+                document.getElementById('token').focus();
+                return;
+            }
+
+            if (!courseId || !amount) {
+                showResult('Please fill all fields', 'error');
+                return;
+            }
+
+            try {
+                const payBtn = document.getElementById('payBtn');
+                payBtn.disabled = true;
+
+                updateSteps(2);
+                showResult('Creating payment order...', 'info');
+
+                // ✅ STEP 1: Create payment order at CORRECT endpoint
+                // ❌ NOT: /api/payments/cashfree/create
+                // ✅ YES: /api/payments/create
+                const createResponse = await fetch(`${API_BASE}/api/payments/create`, {
+                    method: 'POST',
+                    headers: {
+                        'Authorization': `Bearer ${token}`,
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        courseId: Number(courseId),
+                        amount: Number(amount),
+                        currency: 'INR'
+                    })
+                });
+
+                const createData = await createResponse.json();
+
+                if (!createData.success) {
+                    throw new Error(createData.message || 'Failed to create order');
+                }
+
+                showResult('Opening Cashfree checkout...', 'info');
+
+                // ✅ STEP 2: Open Cashfree checkout
+                const paymentOrder = createData.data;
+                
+                await new Promise((resolve, reject) => {
+                    window.Cashfree.checkout({
+                        paymentSessionId: paymentOrder.payment_session_id,
+                        redirectTarget: '_modal'
+                    }).then((result) => {
+                        if (result.error) {
+                            reject(new Error(result.error.message));
+                        }
+                        if (result.redirect) {
+                            resolve();
+                        }
+                    }).catch(reject);
+                });
+
+                updateSteps(3);
+                showResult('Verifying payment...', 'info');
+
+                // ✅ STEP 3: Verify payment
+                const verifyResponse = await fetch(`${API_BASE}/api/payments/verify`, {
+                    method: 'POST',
+                    headers: {
+                        'Authorization': `Bearer ${token}`,
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        cashfree_order_id: paymentOrder.cashfree_order_id,
+                        payment_session_id: paymentOrder.payment_session_id,
+                        courseId: Number(courseId),
+                        amount: Number(amount)
+                    })
+                });
+
+                const verifyData = await verifyResponse.json();
+
+                if (verifyData.success) {
+                    showResult(`✅ Payment successful! You're now enrolled in ${courseName}`, 'success');
+                } else {
+                    throw new Error(verifyData.message);
+                }
+            } catch (error) {
+                showResult('Payment failed: ' + error.message, 'error');
+            } finally {
+                document.getElementById('payBtn').disabled = false;
+            }
+        }
+
+        function resetForm() {
+            document.getElementById('courseId').value = '1';
+            document.getElementById('courseName').value = 'Introduction to JavaScript';
+            document.getElementById('amount').value = '999';
+            document.getElementById('result').className = 'result';
+            updateSteps(1);
+        }
+
+        // Update price display on input change
+        document.getElementById('amount').addEventListener('change', (e) => {
+            document.getElementById('priceAmount').textContent = e.target.value || '0';
+        });
+    </script>
+</body>
+</html>

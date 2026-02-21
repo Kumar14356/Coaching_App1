@@ -1,0 +1,200 @@
+{
+    "info": {
+        "name": "Coaching App API - Extended",
+        "_postman_id": "c6d3a9e2-8b1a-4f3b-9f1d-0a1b2c3d4e5f",
+        "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+    },
+    "variable": [
+        { "key": "base_url", "value": "http://localhost:5000" },
+        { "key": "token", "value": "" },
+        { "key": "admin_token", "value": "" },
+        { "key": "slider_id", "value": "1" }
+    ],
+    "item": [{
+            "name": "Auth - Register",
+            "request": {
+                "method": "POST",
+                "header": [{ "key": "Content-Type", "value": "application/json" }],
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n  \"name\": \"Test User\",\n  \"email\": \"user@example.com\",\n  \"password\": \"password123\",\n  \"role\": \"student\"\n}"
+                },
+                "url": { "raw": "{{base_url}}/api/auth/register", "host": ["{{base_url}}"], "path": ["api", "auth", "register"] }
+            }
+        },
+        {
+            "name": "Auth - Login",
+            "request": {
+                "method": "POST",
+                "header": [{ "key": "Content-Type", "value": "application/json" }],
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n  \"email\": \"admin@coaching.com\",\n  \"password\": \"admin123\"\n}"
+                },
+                "url": { "raw": "{{base_url}}/api/auth/login", "host": ["{{base_url}}"], "path": ["api", "auth", "login"] }
+            }
+        },
+        {
+            "name": "Auth - Get Current User",
+            "request": {
+                "method": "GET",
+                "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+                "url": { "raw": "{{base_url}}/api/auth/me", "host": ["{{base_url}}"], "path": ["api", "auth", "me"] }
+            }
+        },
+        {
+            "name": "Auth - Update Profile (form-data, file)",
+            "request": {
+                "method": "PUT",
+                "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+                "body": {
+                    "mode": "formdata",
+                    "formdata": [
+                        { "key": "name", "value": "Updated Name", "type": "text" },
+                        { "key": "father_name", "value": "Father Name", "type": "text" },
+                        { "key": "phone", "value": "1234567890", "type": "text" },
+                        { "key": "address", "value": "123 Main St", "type": "text" },
+                        { "key": "college", "value": "XYZ University", "type": "text" },
+                        { "key": "education", "value": "B.Sc 2020", "type": "text" },
+                        { "key": "profile_image", "type": "file", "src": [] }
+                    ]
+                },
+                "url": { "raw": "{{base_url}}/api/auth/me", "host": ["{{base_url}}"], "path": ["api", "auth", "me"] }
+            }
+        },
+        {
+            "name": "Sliders - Get All",
+            "request": {
+                "method": "GET",
+                "url": { "raw": "{{base_url}}/api/sliders", "host": ["{{base_url}}"], "path": ["api", "sliders"] }
+            }
+        },
+        {
+            "name": "Sliders - Create (admin, form-data)",
+            "request": {
+                "method": "POST",
+                "header": [{ "key": "Authorization", "value": "Bearer {{admin_token}}" }],
+                "body": {
+                    "mode": "formdata",
+                    "formdata": [
+                        { "key": "title", "value": "Homepage Hero", "type": "text" },
+                        { "key": "description", "value": "Welcome to the coaching app", "type": "text" },
+                        { "key": "link", "value": "https://example.com", "type": "text" },
+                        { "key": "order_index", "value": "1", "type": "text" },
+                        { "key": "active", "value": "1", "type": "text" },
+                        { "key": "image", "type": "file", "src": [] }
+                    ]
+                },
+                "url": { "raw": "{{base_url}}/api/sliders", "host": ["{{base_url}}"], "path": ["api", "sliders"] }
+            }
+        },
+        {
+            "name": "Sliders - Get by ID",
+            "request": {
+                "method": "GET",
+                "url": { "raw": "{{base_url}}/api/sliders/{{slider_id}}", "host": ["{{base_url}}"], "path": ["api", "sliders", "{{slider_id}}"] }
+            }
+        },
+        {
+            "name": "Sliders - Update (admin, form-data)",
+            "request": {
+                "method": "PUT",
+                "header": [{ "key": "Authorization", "value": "Bearer {{admin_token}}" }],
+                "body": {
+                    "mode": "formdata",
+                    "formdata": [
+                        { "key": "title", "value": "Updated Title", "type": "text" },
+                        { "key": "description", "value": "Updated desc", "type": "text" },
+                        { "key": "link", "value": "https://example.com/updated", "type": "text" },
+                        { "key": "order_index", "value": "2", "type": "text" },
+                        { "key": "active", "value": "1", "type": "text" },
+                        { "key": "image", "type": "file", "src": [] }
+                    ]
+                },
+                "url": { "raw": "{{base_url}}/api/sliders/{{slider_id}}", "host": ["{{base_url}}"], "path": ["api", "sliders", "{{slider_id}}"] }
+            }
+        },
+        {
+            "name": "Sliders - Delete (admin)",
+            "request": {
+                "method": "DELETE",
+                "header": [{ "key": "Authorization", "value": "Bearer {{admin_token}}" }],
+                "url": { "raw": "{{base_url}}/api/sliders/{{slider_id}}", "host": ["{{base_url}}"], "path": ["api", "sliders", "{{slider_id}}"] }
+            }
+        },
+        {
+            "name": "Payments - Create Order",
+            "request": {
+                "method": "POST",
+                "header": [
+                    { "key": "Content-Type", "value": "application/json" },
+                    { "key": "Authorization", "value": "Bearer {{token}}" }
+                ],
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n  \"courseId\": 1,\n  \"amount\": 499.0\n}"
+                },
+                "url": { "raw": "{{base_url}}/api/payments/create", "host": ["{{base_url}}"], "path": ["api", "payments", "create"] }
+            }
+        },
+        {
+            "name": "Payments - Verify Payment",
+            "request": {
+                "method": "POST",
+                "header": [
+                    { "key": "Content-Type", "value": "application/json" },
+                    { "key": "Authorization", "value": "Bearer {{token}}" }
+                ],
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n  \"cashfree_order_id\": \"<paste_order_id>\",\n  \"payment_session_id\": \"<paste_session_id>\",\n  \"courseId\": 1,\n  \"amount\": 499.0\n}"
+                },
+                "url": { "raw": "{{base_url}}/api/payments/verify", "host": ["{{base_url}}"], "path": ["api", "payments", "verify"] }
+            }
+        },
+        {
+            "name": "Payments - My Payments",
+            "request": {
+                "method": "GET",
+                "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+                "url": { "raw": "{{base_url}}/api/payments/my-payments", "host": ["{{base_url}}"], "path": ["api", "payments", "my-payments"] }
+            }
+        },
+        {
+            "name": "Payments - Get Payment",
+            "request": {
+                "method": "GET",
+                "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+                "url": { "raw": "{{base_url}}/api/payments/:paymentId", "host": ["{{base_url}}"], "path": ["api", "payments", ":paymentId"] }
+            }
+        },
+        {
+            "name": "Payments - Get Payment Status",
+            "request": {
+                "method": "GET",
+                "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+                "url": { "raw": "{{base_url}}/api/payments/status/:paymentId", "host": ["{{base_url}}"], "path": ["api", "payments", "status", ":paymentId"] }
+            }
+        },
+        {
+            "name": "Payments - Update Status (Admin)",
+            "request": {
+                "method": "PUT",
+                "header": [
+                    { "key": "Content-Type", "value": "application/json" },
+                    { "key": "Authorization", "value": "Bearer {{admin_token}}" }
+                ],
+                "body": { "mode": "raw", "raw": "{\n  \"status\": \"completed\"\n}" },
+                "url": { "raw": "{{base_url}}/api/payments/:paymentId/status", "host": ["{{base_url}}"], "path": ["api", "payments", ":paymentId", "status"] }
+            }
+        },
+        {
+            "name": "Payments - Delete (Admin)",
+            "request": {
+                "method": "DELETE",
+                "header": [{ "key": "Authorization", "value": "Bearer {{admin_token}}" }],
+                "url": { "raw": "{{base_url}}/api/payments/:paymentId", "host": ["{{base_url}}"], "path": ["api", "payments", ":paymentId"] }
+            }
+        }
+    ]
+}

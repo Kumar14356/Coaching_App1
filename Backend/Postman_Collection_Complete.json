@@ -1,0 +1,780 @@
+{
+    "info": {
+        "name": "Coaching App API",
+        "description": "Complete API testing collection for Coaching App Backend",
+        "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+    },
+    "item": [{
+            "name": "Auth",
+            "item": [{
+                    "name": "Register",
+                    "request": {
+                        "method": "POST",
+                        "header": [{
+                            "key": "Content-Type",
+                            "value": "application/json"
+                        }],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"name\": \"John Doe\",\n  \"email\": \"john@example.com\",\n  \"password\": \"password123\"\n}"
+                        },
+                        "url": {
+                            "raw": "{{baseUrl}}/api/auth/register",
+                            "host": ["{{baseUrl}}"],
+                            "path": ["api", "auth", "register"]
+                        }
+                    }
+                },
+                {
+                    "name": "Login",
+                    "request": {
+                        "method": "POST",
+                        "header": [{
+                            "key": "Content-Type",
+                            "value": "application/json"
+                        }],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"email\": \"john@example.com\",\n  \"password\": \"password123\"\n}"
+                        },
+                        "url": {
+                            "raw": "{{baseUrl}}/api/auth/login",
+                            "host": ["{{baseUrl}}"],
+                            "path": ["api", "auth", "login"]
+                        }
+                    }
+                },
+                {
+                    "name": "Get Current User",
+                    "request": {
+                        "method": "GET",
+                        "header": [{
+                            "key": "Authorization",
+                            "value": "Bearer {{token}}"
+                        }],
+                        "url": {
+                            "raw": "{{baseUrl}}/api/auth/me",
+                            "host": ["{{baseUrl}}"],
+                            "path": ["api", "auth", "me"]
+                        }
+                    }
+                },
+                {
+                    "name": "Update Profile",
+                    "request": {
+                        "method": "PUT",
+                        "header": [{
+                            "key": "Authorization",
+                            "value": "Bearer {{token}}"
+                        }],
+                        "body": {
+                            "mode": "formdata",
+                            "formdata": [{
+                                    "key": "name",
+                                    "value": "John Updated",
+                                    "type": "text"
+                                },
+                                {
+                                    "key": "father_name",
+                                    "value": "Father Name",
+                                    "type": "text"
+                                },
+                                {
+                                    "key": "phone",
+                                    "value": "9876543210",
+                                    "type": "text"
+                                },
+                                {
+                                    "key": "address",
+                                    "value": "123 Main St",
+                                    "type": "text"
+                                },
+                                {
+                                    "key": "college",
+                                    "value": "XYZ College",
+                                    "type": "text"
+                                },
+                                {
+                                    "key": "education",
+                                    "value": "B.Tech",
+                                    "type": "text"
+                                },
+                                {
+                                    "key": "profile_image",
+                                    "type": "file",
+                                    "src": []
+                                }
+                            ]
+                        },
+                        "url": {
+                            "raw": "{{baseUrl}}/api/auth/me",
+                            "host": ["{{baseUrl}}"],
+                            "path": ["api", "auth", "me"]
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "name": "Courses",
+            "item": [{
+                    "name": "Get All Courses",
+                    "request": {
+                        "method": "GET",
+                        "header": [],
+                        "url": {
+                            "raw": "{{baseUrl}}/api/courses",
+                            "host": ["{{baseUrl}}"],
+                            "path": ["api", "courses"]
+                        }
+                    }
+                },
+                {
+                    "name": "Get Carousel Courses",
+                    "request": {
+                        "method": "GET",
+                        "header": [],
+                        "url": {
+                            "raw": "{{baseUrl}}/api/courses/carousel",
+                            "host": ["{{baseUrl}}"],
+                            "path": ["api", "courses", "carousel"]
+                        }
+                    }
+                },
+                {
+                    "name": "Get Top Courses",
+                    "request": {
+                        "method": "GET",
+                        "header": [],
+                        "url": {
+                            "raw": "{{baseUrl}}/api/courses/top?limit=5",
+                            "host": ["{{baseUrl}}"],
+                            "path": ["api", "courses", "top"],
+                            "query": [{
+                                "key": "limit",
+                                "value": "5"
+                            }]
+                        }
+                    }
+                },
+                {
+                    "name": "Get Course Details",
+                    "request": {
+                        "method": "GET",
+                        "header": [],
+                        "url": {
+                            "raw": "{{baseUrl}}/api/courses/1",
+                            "host": ["{{baseUrl}}"],
+                            "path": ["api", "courses", "1"]
+                        }
+                    }
+                },
+                {
+                    "name": "Create Course",
+                    "request": {
+                        "method": "POST",
+                        "header": [{
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}"
+                            },
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"title\": \"New Course\",\n  \"description\": \"Course description\",\n  \"price\": 499.99,\n  \"isFree\": false\n}"
+                        },
+                        "url": {
+                            "raw": "{{baseUrl}}/api/courses",
+                            "host": ["{{baseUrl}}"],
+                            "path": ["api", "courses"]
+                        }
+                    }
+                },
+                {
+                    "name": "Update Course",
+                    "request": {
+                        "method": "PUT",
+                        "header": [{
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}"
+                            },
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"title\": \"Updated Course Title\",\n  \"description\": \"Updated description\",\n  \"price\": 599.99,\n  \"isFree\": false\n}"
+                        },
+                        "url": {
+                            "raw": "{{baseUrl}}/api/courses/1",
+                            "host": ["{{baseUrl}}"],
+                            "path": ["api", "courses", "1"]
+                        }
+                    }
+                },
+                {
+                    "name": "Delete Course",
+                    "request": {
+                        "method": "DELETE",
+                        "header": [{
+                            "key": "Authorization",
+                            "value": "Bearer {{token}}"
+                        }],
+                        "url": {
+                            "raw": "{{baseUrl}}/api/courses/1",
+                            "host": ["{{baseUrl}}"],
+                            "path": ["api", "courses", "1"]
+                        }
+                    }
+                },
+                {
+                    "name": "Get Enrolled Students",
+                    "request": {
+                        "method": "GET",
+                        "header": [{
+                            "key": "Authorization",
+                            "value": "Bearer {{token}}"
+                        }],
+                        "url": {
+                            "raw": "{{baseUrl}}/api/courses/1/students",
+                            "host": ["{{baseUrl}}"],
+                            "path": ["api", "courses", "1", "students"]
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "name": "Enrollments",
+            "item": [{
+                    "name": "Enroll in Course",
+                    "request": {
+                        "method": "POST",
+                        "header": [{
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}"
+                            },
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"payment_status\": true\n}"
+                        },
+                        "url": {
+                            "raw": "{{baseUrl}}/api/enroll/1",
+                            "host": ["{{baseUrl}}"],
+                            "path": ["api", "enroll", "1"]
+                        }
+                    }
+                },
+                {
+                    "name": "Get Student's Enrolled Courses",
+                    "request": {
+                        "method": "GET",
+                        "header": [{
+                            "key": "Authorization",
+                            "value": "Bearer {{token}}"
+                        }],
+                        "url": {
+                            "raw": "{{baseUrl}}/api/enroll/my-courses",
+                            "host": ["{{baseUrl}}"],
+                            "path": ["api", "enroll", "my-courses"]
+                        }
+                    }
+                },
+                {
+                    "name": "Mark Course as Completed",
+                    "request": {
+                        "method": "POST",
+                        "header": [{
+                            "key": "Authorization",
+                            "value": "Bearer {{token}}"
+                        }],
+                        "url": {
+                            "raw": "{{baseUrl}}/api/enroll/1/complete",
+                            "host": ["{{baseUrl}}"],
+                            "path": ["api", "enroll", "1", "complete"]
+                        }
+                    }
+                },
+                {
+                    "name": "Get Enrollment Status",
+                    "request": {
+                        "method": "GET",
+                        "header": [{
+                            "key": "Authorization",
+                            "value": "Bearer {{token}}"
+                        }],
+                        "url": {
+                            "raw": "{{baseUrl}}/api/enroll/1/status",
+                            "host": ["{{baseUrl}}"],
+                            "path": ["api", "enroll", "1", "status"]
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "name": "Videos",
+            "item": [{
+                    "name": "Upload Video",
+                    "request": {
+                        "method": "POST",
+                        "header": [{
+                            "key": "Authorization",
+                            "value": "Bearer {{token}}"
+                        }],
+                        "body": {
+                            "mode": "formdata",
+                            "formdata": [{
+                                    "key": "title",
+                                    "value": "Introduction to React",
+                                    "type": "text"
+                                },
+                                {
+                                    "key": "description",
+                                    "value": "Learn React basics",
+                                    "type": "text"
+                                },
+                                {
+                                    "key": "video",
+                                    "type": "file",
+                                    "src": []
+                                }
+                            ]
+                        },
+                        "url": {
+                            "raw": "{{baseUrl}}/api/videos/1",
+                            "host": ["{{baseUrl}}"],
+                            "path": ["api", "videos", "1"]
+                        }
+                    }
+                },
+                {
+                    "name": "Get Course Videos",
+                    "request": {
+                        "method": "GET",
+                        "header": [],
+                        "url": {
+                            "raw": "{{baseUrl}}/api/videos/1",
+                            "host": ["{{baseUrl}}"],
+                            "path": ["api", "videos", "1"]
+                        }
+                    }
+                },
+                {
+                    "name": "Update Video",
+                    "request": {
+                        "method": "PUT",
+                        "header": [{
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}"
+                            },
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"title\": \"Updated Video Title\",\n  \"description\": \"Updated description\",\n  \"duration\": \"45:30\"\n}"
+                        },
+                        "url": {
+                            "raw": "{{baseUrl}}/api/videos/edit/1",
+                            "host": ["{{baseUrl}}"],
+                            "path": ["api", "videos", "edit", "1"]
+                        }
+                    }
+                },
+                {
+                    "name": "Delete Video",
+                    "request": {
+                        "method": "DELETE",
+                        "header": [{
+                            "key": "Authorization",
+                            "value": "Bearer {{token}}"
+                        }],
+                        "url": {
+                            "raw": "{{baseUrl}}/api/videos/1",
+                            "host": ["{{baseUrl}}"],
+                            "path": ["api", "videos", "1"]
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "name": "Notes",
+            "item": [{
+                    "name": "Upload Notes",
+                    "request": {
+                        "method": "POST",
+                        "header": [{
+                            "key": "Authorization",
+                            "value": "Bearer {{token}}"
+                        }],
+                        "body": {
+                            "mode": "formdata",
+                            "formdata": [{
+                                    "key": "title",
+                                    "value": "React Fundamentals",
+                                    "type": "text"
+                                },
+                                {
+                                    "key": "file",
+                                    "type": "file",
+                                    "src": []
+                                }
+                            ]
+                        },
+                        "url": {
+                            "raw": "{{baseUrl}}/api/notes/1",
+                            "host": ["{{baseUrl}}"],
+                            "path": ["api", "notes", "1"]
+                        }
+                    }
+                },
+                {
+                    "name": "Get Course Notes",
+                    "request": {
+                        "method": "GET",
+                        "header": [],
+                        "url": {
+                            "raw": "{{baseUrl}}/api/notes/1",
+                            "host": ["{{baseUrl}}"],
+                            "path": ["api", "notes", "1"]
+                        }
+                    }
+                },
+                {
+                    "name": "Update Notes",
+                    "request": {
+                        "method": "PUT",
+                        "header": [{
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}"
+                            },
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"title\": \"Updated Notes Title\"\n}"
+                        },
+                        "url": {
+                            "raw": "{{baseUrl}}/api/notes/edit/1",
+                            "host": ["{{baseUrl}}"],
+                            "path": ["api", "notes", "edit", "1"]
+                        }
+                    }
+                },
+                {
+                    "name": "Delete Notes",
+                    "request": {
+                        "method": "DELETE",
+                        "header": [{
+                            "key": "Authorization",
+                            "value": "Bearer {{token}}"
+                        }],
+                        "url": {
+                            "raw": "{{baseUrl}}/api/notes/1",
+                            "host": ["{{baseUrl}}"],
+                            "path": ["api", "notes", "1"]
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "name": "Payments (Cashfree)",
+            "item": [{
+                    "name": "Create Order",
+                    "request": {
+                        "method": "POST",
+                        "header": [{
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}"
+                            },
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"courseId\": 1,\n  \"customerId\": \"user_123\",\n  \"customerEmail\": \"student@example.com\",\n  \"customerPhone\": \"9999999999\"\n}"
+                        },
+                        "url": {
+                            "raw": "{{baseUrl}}/api/payment/create-order",
+                            "host": ["{{baseUrl}}"],
+                            "path": ["api", "payment", "create-order"]
+                        }
+                    }
+                },
+                {
+                    "name": "Verify Payment",
+                    "request": {
+                        "method": "GET",
+                        "header": [{
+                            "key": "Authorization",
+                            "value": "Bearer {{token}}"
+                        }],
+                        "url": {
+                            "raw": "{{baseUrl}}/api/payment/verify/order_1771621456495?courseId=1",
+                            "host": ["{{baseUrl}}"],
+                            "path": ["api", "payment", "verify", "order_1771621456495"],
+                            "query": [{
+                                "key": "courseId",
+                                "value": "1"
+                            }]
+                        }
+                    }
+                },
+                {
+                    "name": "Get Invoice",
+                    "request": {
+                        "method": "GET",
+                        "header": [{
+                            "key": "Authorization",
+                            "value": "Bearer {{token}}"
+                        }],
+                        "url": {
+                            "raw": "{{baseUrl}}/api/payment/invoice/order_1771621456495",
+                            "host": ["{{baseUrl}}"],
+                            "path": ["api", "payment", "invoice", "order_1771621456495"]
+                        }
+                    }
+                },
+                {
+                    "name": "Student Payment History",
+                    "request": {
+                        "method": "GET",
+                        "header": [{
+                            "key": "Authorization",
+                            "value": "Bearer {{token}}"
+                        }],
+                        "url": {
+                            "raw": "{{baseUrl}}/api/payment/student-history",
+                            "host": ["{{baseUrl}}"],
+                            "path": ["api", "payment", "student-history"]
+                        }
+                    }
+                },
+                {
+                    "name": "Payment Webhook",
+                    "request": {
+                        "method": "POST",
+                        "header": [{
+                            "key": "Content-Type",
+                            "value": "application/json"
+                        }],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"data\": {\n    \"order_id\": \"order_1771621456495\",\n    \"order_status\": \"PAID\",\n    \"payment_method\": \"UPI\",\n    \"payment_amount\": 50000\n  }\n}"
+                        },
+                        "url": {
+                            "raw": "{{baseUrl}}/api/payment/webhook",
+                            "host": ["{{baseUrl}}"],
+                            "path": ["api", "payment", "webhook"]
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "name": "Admin - Payments",
+            "item": [{
+                    "name": "Get All Payments",
+                    "request": {
+                        "method": "GET",
+                        "header": [{
+                            "key": "Authorization",
+                            "value": "Bearer {{token}}"
+                        }],
+                        "url": {
+                            "raw": "{{baseUrl}}/api/admin/payments",
+                            "host": ["{{baseUrl}}"],
+                            "path": ["api", "admin", "payments"]
+                        }
+                    }
+                },
+                {
+                    "name": "Admin Dashboard",
+                    "request": {
+                        "method": "GET",
+                        "header": [{
+                            "key": "Authorization",
+                            "value": "Bearer {{token}}"
+                        }],
+                        "url": {
+                            "raw": "{{baseUrl}}/api/admin/dashboard",
+                            "host": ["{{baseUrl}}"],
+                            "path": ["api", "admin", "dashboard"]
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "name": "Students",
+            "item": [{
+                    "name": "Get All Students",
+                    "request": {
+                        "method": "GET",
+                        "header": [{
+                            "key": "Authorization",
+                            "value": "Bearer {{token}}"
+                        }],
+                        "url": {
+                            "raw": "{{baseUrl}}/api/students",
+                            "host": ["{{baseUrl}}"],
+                            "path": ["api", "students"]
+                        }
+                    }
+                },
+                {
+                    "name": "Get Student Details",
+                    "request": {
+                        "method": "GET",
+                        "header": [{
+                            "key": "Authorization",
+                            "value": "Bearer {{token}}"
+                        }],
+                        "url": {
+                            "raw": "{{baseUrl}}/api/students/1",
+                            "host": ["{{baseUrl}}"],
+                            "path": ["api", "students", "1"]
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "name": "Sliders",
+            "item": [{
+                    "name": "Get All Sliders",
+                    "request": {
+                        "method": "GET",
+                        "header": [],
+                        "url": {
+                            "raw": "{{baseUrl}}/api/sliders",
+                            "host": ["{{baseUrl}}"],
+                            "path": ["api", "sliders"]
+                        }
+                    }
+                },
+                {
+                    "name": "Create Slider",
+                    "request": {
+                        "method": "POST",
+                        "header": [{
+                            "key": "Authorization",
+                            "value": "Bearer {{token}}"
+                        }],
+                        "body": {
+                            "mode": "formdata",
+                            "formdata": [{
+                                    "key": "title",
+                                    "value": "Slider Title",
+                                    "type": "text"
+                                },
+                                {
+                                    "key": "description",
+                                    "value": "Slider description",
+                                    "type": "text"
+                                },
+                                {
+                                    "key": "image",
+                                    "type": "file",
+                                    "src": []
+                                }
+                            ]
+                        },
+                        "url": {
+                            "raw": "{{baseUrl}}/api/sliders",
+                            "host": ["{{baseUrl}}"],
+                            "path": ["api", "sliders"]
+                        }
+                    }
+                },
+                {
+                    "name": "Update Slider",
+                    "request": {
+                        "method": "PUT",
+                        "header": [{
+                            "key": "Authorization",
+                            "value": "Bearer {{token}}"
+                        }],
+                        "body": {
+                            "mode": "formdata",
+                            "formdata": [{
+                                    "key": "title",
+                                    "value": "Updated Title",
+                                    "type": "text"
+                                },
+                                {
+                                    "key": "description",
+                                    "value": "Updated description",
+                                    "type": "text"
+                                }
+                            ]
+                        },
+                        "url": {
+                            "raw": "{{baseUrl}}/api/sliders/1",
+                            "host": ["{{baseUrl}}"],
+                            "path": ["api", "sliders", "1"]
+                        }
+                    }
+                },
+                {
+                    "name": "Delete Slider",
+                    "request": {
+                        "method": "DELETE",
+                        "header": [{
+                            "key": "Authorization",
+                            "value": "Bearer {{token}}"
+                        }],
+                        "url": {
+                            "raw": "{{baseUrl}}/api/sliders/1",
+                            "host": ["{{baseUrl}}"],
+                            "path": ["api", "sliders", "1"]
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "name": "Health Check",
+            "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                    "raw": "{{baseUrl}}/api/health",
+                    "host": ["{{baseUrl}}"],
+                    "path": ["api", "health"]
+                }
+            }
+        }
+    ],
+    "variable": [{
+            "key": "baseUrl",
+            "value": "http://localhost:5000",
+            "type": "string"
+        },
+        {
+            "key": "token",
+            "value": "",
+            "type": "string"
+        }
+    ]
+}

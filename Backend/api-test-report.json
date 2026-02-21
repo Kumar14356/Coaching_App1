@@ -1,0 +1,74 @@
+{
+  "timestamp": "2026-02-18T15:04:55.248Z",
+  "baseUrl": "http://localhost:5000",
+  "endpoints": [
+    {
+      "testNumber": 1,
+      "name": "Health Check",
+      "method": "GET",
+      "path": "/api/health",
+      "status": 200,
+      "success": true,
+      "dataCount": "N/A"
+    },
+    {
+      "testNumber": 2,
+      "name": "Get All Courses (Public)",
+      "method": "GET",
+      "path": "/api/courses",
+      "status": 200,
+      "success": true,
+      "dataCount": 5
+    },
+    {
+      "testNumber": 3,
+      "name": "Get Carousel Courses (Featured)",
+      "method": "GET",
+      "path": "/api/courses/carousel",
+      "status": 200,
+      "success": true,
+      "dataCount": 5
+    },
+    {
+      "testNumber": 4,
+      "name": "Get Top Courses (By Enrollment)",
+      "method": "GET",
+      "path": "/api/courses/top",
+      "status": 200,
+      "success": true,
+      "dataCount": 5
+    },
+    {
+      "testNumber": 5,
+      "name": "Get Course by ID",
+      "method": "GET",
+      "path": "/api/courses/1",
+      "status": 200,
+      "success": true,
+      "dataCount": "N/A"
+    },
+    {
+      "testNumber": 6,
+      "name": "Get Top Students (Leaderboard)",
+      "method": "GET",
+      "path": "/api/students/top",
+      "status": 200,
+      "success": true,
+      "dataCount": 5
+    },
+    {
+      "testNumber": 7,
+      "name": "404 - Invalid Route",
+      "method": "GET",
+      "path": "/api/invalid-endpoint-xyz",
+      "status": 404,
+      "success": true
+    }
+  ],
+  "summary": {
+    "totalTests": 9,
+    "passed": 9,
+    "failed": 0,
+    "successRate": 100
+  }
+}
